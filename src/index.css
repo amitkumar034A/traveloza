@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0B1C3F;
+  --color-accent: #00A99D;
+  --color-highlight: #FF6B4A;
+  --color-luxury-gold: #D4AF37;
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #F4F6F9;
+}
+
+/* Custom scrollbar styling for travel logs and timeline columns */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Cinematic picture hover animations */
+.cinematic-pic-container {
+  overflow: hidden;
+  position: relative;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cinematic-pic {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+}
+
+.cinematic-pic-container:hover .cinematic-pic {
+  transform: scale(1.08) rotate(1deg);
+  filter: brightness(1.05) contrast(1.02);
+}
+
+.cinematic-pic-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 100%);
+  transform: skewX(-25deg);
+  transition: none;
+  opacity: 0;
+  z-index: 2;
+}
+
+.cinematic-pic-container:hover::after {
+  animation: shine 0.75s ease-in-out;
+}
+
+@keyframes shine {
+  100% {
+    left: 125%;
+    opacity: 1;
+  }
+}
+
+.glow-border-hover {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glow-border-hover:hover {
+  border-color: var(--color-accent);
+  box-shadow: 0 10px 25px -5px rgba(0, 169, 157, 0.25), 0 8px 10px -6px rgba(0, 169, 157, 0.15);
+}
+
+/* Unique custom travel animations */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1.5deg);
+  }
+}
+
+@keyframes float-mid {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-1.5deg);
+  }
+}
+
+@keyframes cloud-drift-left {
+  0% {
+    transform: translateX(110vw);
+  }
+  100% {
+    transform: translateX(-20vw);
+  }
+}
+
+@keyframes plane-fly {
+  0% {
+    transform: translate(-10vw, 15vh) rotate(5deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.7;
+  }
+  95% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(110vw, -10vh) rotate(5deg);
+    opacity: 0;
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gradient-wave {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+.animate-float-mid {
+  animation: float-mid 6s ease-in-out infinite;
+}
+
+.animate-cloud-slow-1 {
+  animation: cloud-drift-left 65s linear infinite;
+}
+
+.animate-cloud-slow-2 {
+  animation: cloud-drift-left 85s linear infinite;
+  animation-delay: -25s;
+}
+
+.animate-cloud-slow-3 {
+  animation: cloud-drift-left 110s linear infinite;
+  animation-delay: -45s;
+}
+
+.animate-plane-fly {
+  animation: plane-fly 40s linear infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 16s linear infinite;
+}
+
+.animate-gradient-wave {
+  background-size: 200% 200%;
+  animation: gradient-wave 12s ease infinite;
+}
+
+/* Accent highlight pulse */
+.custom-glow-pulse {
+  box-shadow: 0 0 15px rgba(0, 169, 157, 0.4);
+}
